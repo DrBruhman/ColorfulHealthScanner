@@ -1,29 +1,43 @@
 ﻿using Barotrauma;
 using Barotrauma.Plugins;
+using HarmonyLib;
 using Microsoft.Xna.Framework;
+using System.Reflection;
 
-namespace ExampleMod;
+namespace ColorfulHealthScanner;
 
 public partial class Plugin : IBarotraumaPlugin
 {
     public static readonly IDebugConsole DebugConsole = PluginServiceProvider.GetService<IDebugConsole>();
+    public static readonly IHarmonyProvider HarmonyProvider = PluginServiceProvider.GetService<IHarmonyProvider>();
 
     public void Init()
     {
-        DebugConsole.NewMessage("Plugin loaded", Color.Lime);
+        HarmonyProvider.PatchAll();
 
         InitProjectSpecific();
+
+#if SERVER
+        DebugConsole.NewMessage("Server plugin loaded", Color.Lime);
+#elif CLIENT
+        DebugConsole.NewMessage("Client plugin loaded", Color.Lime);
+#endif
+    }
+
+    public void Dispose()
+    {
+#if SERVER
+        DebugConsole.NewMessage("Server plugin unloaded", Color.Lime);
+#elif CLIENT
+        DebugConsole.NewMessage("Client plugin unloaded", Color.Lime);
+#endif
     }
 
     public partial void InitProjectSpecific();
 
-    public void Dispose() 
-    { 
-        DebugConsole.NewMessage("Plugin unloaded", Color.Red); 
-    }
 
     public void OnContentLoaded()
     {
-        
+
     }
 }

@@ -16,7 +16,7 @@
     <RootNamespace>$(ModName)</RootNamespace>
     <AssemblyName>$(ModName)$(BuildTarget)</AssemblyName>
   </PropertyGroup>
-
+<!-- 
   <Target Name="CopyFiles" AfterTargets="Build">
     <ItemGroup>
       <FilesToCopy Include="$(TargetDir)$(TargetName).dll" />
@@ -26,6 +26,7 @@
 
     <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(ModDeployDir)\$(ModName)\$(PlatformName)\$(BuildTarget)" />
   </Target>
+-->
 
   <Import Project="..\CopyOtherFiles.props" />
 </Project>
